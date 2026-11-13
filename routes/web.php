@@ -16,25 +16,27 @@ Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
-// Archive des articles publiés
-Route::get('/posts/archive/{year}', [PostController::class, 'archive'])
-    ->whereNumber('year')
-    ->name('posts.archive');
-Route::get('/posts/categorie/{category:slug}', [PostController::class, 'byCategory'])->name('posts.category');
+Route::middleware('writable')->group(function () {
+    // Archive des articles publiés
+    Route::get('/posts/archive/{year}', [PostController::class, 'archive'])
+        ->whereNumber('year')
+        ->name('posts.archive');
+    Route::get('/posts/categorie/{category:slug}', [PostController::class, 'byCategory'])->name('posts.category');
 
-// Gestion des articles : administrateur uniquement (doit être avant /posts/{post})
-Route::middleware(['auth', 'admin'])->group(function () {
-    Route::get('/posts/create', [PostController::class, 'create'])->name('posts.create');
-    Route::post('/posts', [PostController::class, 'store'])->name('posts.store');
-    Route::get('/posts/{post}/edit', [PostController::class, 'edit'])->name('posts.edit');
-    Route::put('/posts/{post}', [PostController::class, 'update'])->name('posts.update');
-    Route::patch('/posts/{post}', [PostController::class, 'update']);
-    Route::delete('/posts/{post}', [PostController::class, 'destroy'])->name('posts.destroy');
+    // Gestion des articles : administrateur uniquement (doit être avant /posts/{post})
+    Route::middleware(['auth', 'admin'])->group(function () {
+        Route::get('/posts/create', [PostController::class, 'create'])->name('posts.create');
+        Route::post('/posts', [PostController::class, 'store'])->name('posts.store');
+        Route::get('/posts/{post}/edit', [PostController::class, 'edit'])->name('posts.edit');
+        Route::put('/posts/{post}', [PostController::class, 'update'])->name('posts.update');
+        Route::patch('/posts/{post}', [PostController::class, 'update']);
+        Route::delete('/posts/{post}', [PostController::class, 'destroy'])->name('posts.destroy');
+    });
+
+    // Articles publics
+    Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
+    Route::get('/posts/{post}', [PostController::class, 'show'])->name('posts.show');
 });
-
-// Articles publics
-Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
-Route::get('/posts/{post}', [PostController::class, 'show'])->name('posts.show');
 
 // Gestion du profil
 Route::middleware('auth')->group(function () {
