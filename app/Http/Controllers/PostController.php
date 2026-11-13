@@ -57,7 +57,7 @@ public function store(StorePostRequest $request): RedirectResponse
         $post = Post::create(Arr::except($validated, ['tags']));
         $post->tags()->sync($validated['tags'] ?? []);
 
-        return redirect()->route('posts.show', $post);
+        return redirect()->route('posts.show', $post)->with('success', 'Article créé.');
     }
 
     public function show(Post $post): View
@@ -88,13 +88,13 @@ public function update(UpdatePostRequest $request, Post $post): RedirectResponse
         $post->update(Arr::except($validated, ['tags']));
         $post->tags()->sync($validated['tags'] ?? []);
 
-        return redirect()->route('posts.show', $post);
+        return redirect()->route('posts.show', $post)->with('success', 'Article mis à jour.');
     }
 public function destroy(Post $post): RedirectResponse
 {
     $post->delete();
 
-    return redirect()->route('posts.index');
+    return redirect()->route('posts.index')->with('success', 'Article supprimé.');
 }
 
 }
