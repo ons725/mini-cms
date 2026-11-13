@@ -20,6 +20,7 @@ Route::get('/dashboard', function () {
 Route::get('/posts/archive/{year}', [PostController::class, 'archive'])
     ->whereNumber('year')
     ->name('posts.archive');
+Route::get('/posts/categorie/{category:slug}', [PostController::class, 'byCategory'])->name('posts.category');
 
 // Gestion des articles : administrateur uniquement (doit être avant /posts/{post})
 Route::middleware(['auth', 'admin'])->group(function () {
