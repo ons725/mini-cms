@@ -1,92 +1,40 @@
+<x-layout>
+    <x-slot:title>Inscription - Mini-CMS</x-slot:title>
 
-<x-guest-layout>
-    <div class="mb-6 text-center">
-        <a href="{{ route('home') }}" class="text-3xl font-bold text-indigo-600">
-            Mini-CMS
-        </a>
-        <h1 class="mt-4 text-2xl font-semibold text-gray-900">
-            Create your account
-        </h1>
-        <p class="mt-2 text-sm text-gray-600">
-            Register to start managing your articles.
-        </p>
-    </div>
+    <x-page-header title="Créer un compte" subtitle="Un compte auteur permet d'écrire et de modifier ses propres articles." />
 
-    <form method="POST" action="{{ route('register') }}">
+    <form method="POST" action="{{ route('register.store') }}" class="max-w-md space-y-5">
         @csrf
 
         <div>
-            <x-input-label for="name" :value="__('Name')" />
-            <x-text-input
-                id="name"
-                class="block mt-1 w-full"
-                type="text"
-                name="name"
-                :value="old('name')"
-                required
-                autofocus
-                autocomplete="name"
-            />
-            <x-input-error :messages="$errors->get('name')" class="mt-2" />
+            <label for="name" class="block text-sm font-medium text-gray-700">Nom</label>
+            <input type="text" id="name" name="name" value="{{ old('name') }}" autocomplete="name" class="mt-1 w-full rounded-md border border-gray-300 px-3 py-2">
+            @error('name')
+                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+            @enderror
         </div>
 
-        <div class="mt-4">
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input
-                id="email"
-                class="block mt-1 w-full"
-                type="email"
-                name="email"
-                :value="old('email')"
-                required
-                autocomplete="username"
-            />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+        <div>
+            <label for="email" class="block text-sm font-medium text-gray-700">Adresse e-mail</label>
+            <input type="email" id="email" name="email" value="{{ old('email') }}" autocomplete="email" class="mt-1 w-full rounded-md border border-gray-300 px-3 py-2">
+            @error('email')
+                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+            @enderror
         </div>
 
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-            <x-text-input
-                id="password"
-                class="block mt-1 w-full"
-                type="password"
-                name="password"
-                required
-                autocomplete="new-password"
-            />
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+        <div>
+            <label for="password" class="block text-sm font-medium text-gray-700">Mot de passe (8 caractères au moins)</label>
+            <input type="password" id="password" name="password" autocomplete="new-password" class="mt-1 w-full rounded-md border border-gray-300 px-3 py-2">
+            @error('password')
+                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+            @enderror
         </div>
 
-        <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
-            <x-text-input
-                id="password_confirmation"
-                class="block mt-1 w-full"
-                type="password"
-                name="password_confirmation"
-                required
-                autocomplete="new-password"
-            />
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
+        <div>
+            <label for="password_confirmation" class="block text-sm font-medium text-gray-700">Confirmer le mot de passe</label>
+            <input type="password" id="password_confirmation" name="password_confirmation" autocomplete="new-password" class="mt-1 w-full rounded-md border border-gray-300 px-3 py-2">
         </div>
 
-        <div class="mt-6">
-            <x-primary-button class="w-full justify-center">
-                Register
-            </x-primary-button>
-        </div>
-
-        <p class="mt-6 text-center text-sm text-gray-600">
-            Already registered?
-            <a href="{{ route('login') }}" class="font-medium text-indigo-600 hover:text-indigo-800">
-                Log in
-            </a>
-        </p>
-
-        <p class="mt-4 text-center text-sm">
-            <a href="{{ route('home') }}" class="text-gray-500 hover:text-gray-700">
-                ← Back to home
-            </a>
-        </p>
+        <button type="submit" class="rounded-md bg-indigo-600 px-5 py-2.5 font-medium text-white hover:bg-indigo-700">Créer mon compte</button>
     </form>
-</x-guest-layout>
+</x-layout>

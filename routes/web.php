@@ -1,9 +1,9 @@
-
 <?php
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\TagController;
+use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\PageController;
 use Illuminate\Support\Facades\Route;
@@ -24,6 +24,12 @@ Route::middleware('writable')->group(function () {
         ->whereNumber('year')
         ->name('posts.archive');
     Route::get('/posts/categorie/{category:slug}', [PostController::class, 'byCategory'])->name('posts.category');
+
+    // Inscription (visiteurs non connectés uniquement)
+    Route::middleware('guest')->group(function () {
+        Route::get('/inscription', [RegisterController::class, 'create'])->name('register');
+        Route::post('/inscription', [RegisterController::class, 'store'])->name('register.store');
+    });
 
     // Gestion des articles : administrateur uniquement (doit être avant /posts/{post})
     Route::middleware(['auth', 'admin'])->group(function () {
