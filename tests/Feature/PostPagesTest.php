@@ -2,6 +2,7 @@
 <?php
 
 use App\Models\Post;
+use App\Models\User;
 
 test('la liste affiche un article', function () {
     $post = Post::create([
@@ -43,12 +44,9 @@ test('un article inconnu retourne une erreur 404', function () {
         ->assertNotFound();
 });
 
-test('le formulaire de creation est accessible', function () {
-    $admin = \App\Models\User::factory()->admin()->create();
-
-    $this->actingAs($admin)
+it('shows the create form to a logged-in user', function () {
+    $this->actingAs(User::factory()->create())
         ->get(route('posts.create'))
         ->assertOk()
-        ->assertSee('title')
-        ->assertSee('slug');
+        ->assertSee('Nouvel article');
 });

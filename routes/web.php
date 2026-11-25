@@ -41,7 +41,6 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::post('/logout', [LoginController::class, 'destroy']);
-Route::post('/deconnexion', [LoginController::class, 'destroy'])->name('logout');
 
 // Authentication (French paths)
 Route::middleware('guest')->group(function () {
@@ -50,6 +49,10 @@ Route::middleware('guest')->group(function () {
     Route::get('/connexion', [LoginController::class, 'create'])->name('login');
     Route::post('/connexion', [LoginController::class, 'store'])->name('login.store');
 });
+
+Route::post('/deconnexion', [LoginController::class, 'destroy'])
+    ->middleware('auth')
+    ->name('logout');
 
 Route::middleware('auth')->group(function () {
     Route::get('/verify-email', EmailVerificationPromptController::class)
