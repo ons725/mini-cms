@@ -114,3 +114,20 @@ php artisan serve
 php artisan test
 php artisan route:list --name=posts
 ```
+
+## Comparaison avec le starter kit Livewire
+
+| Critère | Mini-CMS (authentification manuelle) | Starter kit Livewire |
+|---|---|---|
+| Routes d'authentification | `routes/web.php` | enregistrées par Fortify depuis son paquet ; absentes de `routes/web.php` |
+| Inscription | `app/Http/Controllers/Auth/RegisterController.php` | `app/Actions/Fortify/CreateNewUser.php` (`Validator::make` puis `User::create`) et `resources/views/pages/auth/register.blade.php` |
+| Connexion | `app/Http/Controllers/Auth/LoginController.php` | contrôleur de Fortify et `resources/views/pages/auth/login.blade.php` |
+| Déconnexion | `app/Http/Controllers/Auth/LoginController.php` | route `logout` de Fortify ; les mêmes trois opérations dans `app/Livewire/Actions/Logout.php` |
+| Limitation des tentatives | aucune | 5 tentatives par minute par e-mail et adresse IP (`app/Providers/FortifyServiceProvider.php`) |
+| Mot de passe oublié | absent | `Features::resetPasswords()` dans `config/fortify.php` |
+| Vérification de l'e-mail | `app/Http/Controllers/Auth/EmailVerificationPromptController.php` et routes `verification.notice` / `verification.verify` | `Features::emailVerification()`, `MustVerifyEmail` sur `User`, middleware `verified` sur `/dashboard` |
+| Double authentification | absente | `Features::twoFactorAuthentication()` et `Features::passkeys()` |
+| Rôles et autorisations | `routes/web.php` (groupes `admin`), `app/Http/Middleware/EnsureUserIsAdmin.php`, `app/Policies/PostPolicy.php`, Gates `manage-categories` / `manage-tags` | aucun : à écrire soi-même |
+| Tests | `tests/Feature/AuthTest.php`, `tests/Feature/AuthorizationTest.php`, `tests/Feature/AdminAccessTest.php`, `tests/Feature/PostVisibilityTest.php` | 10 fichiers dans `tests/Feature` (Auth, Settings, Dashboard) ; écrits avec PHPUnit dans le dépôt |
+
+Ce que je garderais du kit dans un vrai projet : l'authentification intégrée de Fortify (routes, contrôleurs et vues fournies) et les limites de tentatives de connexion.
