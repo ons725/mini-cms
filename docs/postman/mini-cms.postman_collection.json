@@ -1,0 +1,120 @@
+{
+    "info": {
+        "name": "Mini-CMS API",
+        "_postman_id": "5b8a8f1f-8c9d-4a53-9c1f-8e2a3b4c5d6e",
+        "description": "",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Connexion",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\"email\":\"test@example.com\",\"password\":\"password\"}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": {
+                    "raw": "{{base_url}}/api/login",
+                    "host": ["{{base_url}}", "api", "login"],
+                    "path": ["api", "login"]
+                }
+            }
+        },
+        {
+            "name": "Articles",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/posts?per_page=2",
+                    "host": ["{{base_url}}", "api", "posts"],
+                    "path": ["api", "posts"],
+                    "query": [
+                        {
+                            "key": "per_page",
+                            "value": "2"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Créer un article",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\"title\":\"Article envoye par Postman\",\"slug\":\"article-envoye-par-postman\",\"excerpt\":\"Cree avec un jeton Sanctum.\",\"body\":\"Le contenu complet de cet article, envoye en JSON.\",\"is_published\":true}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": {
+                    "raw": "{{base_url}}/api/posts",
+                    "host": ["{{base_url}}", "api", "posts"],
+                    "path": ["api", "posts"]
+                }
+            }
+        },
+        {
+            "name": "Déconnexion",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/logout",
+                    "host": ["{{base_url}}", "api", "logout"],
+                    "path": ["api", "logout"]
+                }
+            }
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:8000"
+        },
+        {
+            "key": "token",
+            "value": ""
+        }
+    ]
+}
