@@ -30,7 +30,15 @@ Route::middleware('writable')->group(function () {
     Route::middleware('guest')->group(function () {
         Route::get('/inscription', [RegisterController::class, 'create'])->name('register');
         Route::post('/inscription', [RegisterController::class, 'store'])->name('register.store');
+
+        Route::get('/connexion', [LoginController::class, 'create'])->name('login');
+        Route::post('/connexion', [LoginController::class, 'store'])->name('login.store');
     });
+
+    
+    Route::post('/deconnexion', [LoginController::class, 'destroy'])
+        ->middleware('auth')
+        ->name('logout');
 
     // Gestion des articles : administrateur uniquement (doit être avant /posts/{post})
     Route::middleware(['auth', 'admin'])->group(function () {
